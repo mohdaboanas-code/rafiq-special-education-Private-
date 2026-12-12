@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d56">
+  <meta name="description" content="رفيق التربية الخاصة - نظام محلي لإدارة ملفات الطلاب والحالات التعليمية">
+  <title>رفيق التربية الخاصة</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">ر</div>
+      <div><h1>رفيق التربية الخاصة</h1><p>نظام إدارة التربية الخاصة على مستوى المدرسة</p></div>
+    </div>
+    <div class="status"><span class="dot"></span><span id="connectionStatus">يعمل محلياً</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <span class="eyebrow">لوحة التحكم</span>
+        <h2>مساحة منظمة لمتابعة تقدم كل طالب</h2>
+        <p>أضف ملفات الطلاب، ونظّم بياناتهم، واحتفظ بنسخة احتياطية على جهازك.</p>
+      </div>
+      <button class="primary" id="addStudentTop">＋ إضافة طالب</button>
+    </section>
+
+    <section class="stats" aria-label="ملخص البيانات">
+      <article class="stat-card"><span>إجمالي الطلاب</span><strong id="totalStudents">0</strong><small>ملفات محفوظة على هذا الجهاز</small></article>
+      <article class="stat-card"><span>الصفوف المسجلة</span><strong id="totalGrades">0</strong><small>حسب بيانات الطلاب</small></article>
+      <article class="stat-card"><span>آخر حفظ</span><strong id="lastSaved">—</strong><small>حفظ تلقائي محلي</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h3>ملفات الطلاب</h3><p>بحث وفرز وإدارة ملفات الطلاب المسجلين</p></div>
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="ابحث باسم الطالب أو الصف…" aria-label="بحث">
+          <button class="secondary" id="backupBtn">النسخ الاحتياطي</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>اسم الطالب</th><th>الصف</th><th>رقم الملف</th><th>تاريخ الإضافة</th><th>الإجراءات</th></tr></thead>
+          <tbody id="studentsTable"><tr><td colspan="5" class="empty">لا توجد ملفات بعد. ابدأ بإضافة أول طالب.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>تنبيه خصوصية:</strong>
+      <span>البيانات محفوظة على الجهاز الحالي فقط. لا تضع معلومات حساسة في جهاز مشترك، وأنشئ نسخة احتياطية مشفرة بانتظام.</span>
+    </section>
+  </main>
+
+  <dialog id="studentDialog">
+    <form id="studentForm" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow">ملف جديد</span><h3 id="dialogTitle">إضافة طالب</h3></div><button type="button" class="icon-btn" id="closeStudent" aria-label="إغلاق">×</button></div>
+      <input type="hidden" id="studentId">
+      <div class="form-grid">
+        <label class="wide">اسم الطالب الكامل<input id="studentName" required maxlength="120" autocomplete="off" placeholder="اكتب الاسم الرباعي"></label>
+        <label>الصف الدراسي<input id="studentGrade" maxlength="40" placeholder="مثال: الصف الرابع"></label>
+        <label>الشعبة<input id="studentSection" maxlength="20" placeholder="أ / ب"></label>
+        <label>رقم الملف<input id="studentNumber" maxlength="40" placeholder="يُنشأ تلقائياً إن تُرك فارغاً"></label>
+        <label>تاريخ الميلاد<input id="studentBirth" type="date"></label>
+        <label class="wide">ملاحظات أولية<textarea id="studentNotes" rows="3" maxlength="1000" placeholder="ملاحظات تعليمية أولية (اختياري)"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelStudent">إلغاء</button><button type="submit" class="primary">حفظ الملف</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="backupDialog">
+    <div class="dialog-head"><div><span class="eyebrow">حماية البيانات</span><h3>النسخ الاحتياطي والاستعادة</h3></div><button type="button" class="icon-btn" id="closeBackup" aria-label="إغلاق">×</button></div>
+    <p class="muted">أنشئ ملفاً احتياطياً مشفراً بكلمة مرور، أو استعد نسخة سابقة. احتفظ بكلمة المرور؛ لا يمكن استعادة النسخة دونها.</p>
+    <label>كلمة مرور النسخة الاحتياطية<input id="backupPassword" type="password" minlength="8" autocomplete="new-password" placeholder="ثمانية أحرف على الأقل"></label>
+    <div class="backup-actions">
+      <button class="primary" id="exportBackup">تنزيل نسخة مشفرة</button>
+      <label class="file-button secondary">استعادة نسخة<input id="importBackup" type="file" accept=".rafiq,.json,application/json"></label>
+    </div>
+    <p id="backupMessage" class="message" role="status"></p>
+    <p class="tiny">التصدير والاستعادة يعملان على الجهاز. لا تُرسل ملف النسخة أو كلمة المرور إلى أشخاص غير مخولين.</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>رفيق التربية الخاصة <span>•</span> إصدار تأسيسي 0.1.0 <span>•</span> يعمل دون اتصال بعد الإعداد الأول</footer>
+  <script src="app.js"></script>
+</body>
+</html>
